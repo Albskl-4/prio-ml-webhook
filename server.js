@@ -22,7 +22,12 @@ app.post("/webhook", (req, res) => {
 
   const neutral = lang.startsWith("en") ? "Got it." : "Okej.";
 
-  const opener = score < 0 ? empathetic : neutral;
+  const hasFrustrationSignals =
+  score < 0 ||
+  /!{2,}/.test(userText) || // "!!" eller mer
+  /(funka inte|fungerar inte|fel|problem|frustrerad|arg|tokig)/i.test(userText);
+
+const opener = hasFrustrationSignals ? empathetic : neutral;
 
   const fulfillmentText = lang.startsWith("en")
     ? `${opener} Please tell me which PRIO area this relates to (login, access, invoices/approval, purchasing) and what error you see (no sensitive info).`
