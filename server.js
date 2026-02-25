@@ -25,7 +25,7 @@ app.post("/webhook", (req, res) => {
   const hasFrustrationSignals =
   score < 0 ||
   /!{2,}/.test(userText) || // "!!" eller mer
-  /(funka inte|fungerar inte|fel|problem|frustrerad|arg|tokig)/i.test(userText);
+   /(funka inte|fungerar inte|funkar inte|fel|problem|frustrerad|arg|tokig|hatar)/i.test(userText);
 
 const opener = hasFrustrationSignals ? empathetic : neutral;
 
